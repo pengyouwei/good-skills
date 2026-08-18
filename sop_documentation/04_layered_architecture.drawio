@@ -1,0 +1,18 @@
+<mxfile host="Codex" modified="2026-06-15T00:00:00.000Z" agent="Codex" version="26.0.0" type="device">
+  <diagram id="layered_architecture" name="Layered Architecture">
+    <mxGraphModel dx="1200" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="title" value="SOP 技能树分层：入口、规范、执行、知识" style="text;html=1;strokeColor=none;fillColor=none;fontSize=24;fontStyle=1;align=center;" vertex="1" parent="1"><mxGeometry x="160" y="30" width="880" height="40" as="geometry"/></mxCell>
+        <mxCell id="l1" value="L1 交互与路由层&#xa;use-sangfor-sop&#xa;Status / Path / skill routing / CodeGraph gate" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=15;" vertex="1" parent="1"><mxGeometry x="160" y="110" width="880" height="90" as="geometry"/></mxCell>
+        <mxCell id="l2" value="L2 核心工作流层&#xa;brainstorming / writing-plans / TDD / review / verification / finishing&#xa;决定做什么、怎么做、怎么证明完成" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=15;" vertex="1" parent="1"><mxGeometry x="160" y="240" width="880" height="100" as="geometry"/></mxCell>
+        <mxCell id="l3" value="L3 执行与干预层&#xa;executing-plans / subagent / dispatching / worktrees / systematic-debugging&#xa;执行计划、隔离工作、处理失败" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=15;" vertex="1" parent="1"><mxGeometry x="160" y="380" width="880" height="100" as="geometry"/></mxCell>
+        <mxCell id="l4" value="L4 知识与基座层&#xa;sangfor-memory / writing-skills&#xa;经验复用、技能维护、长期演进" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=15;" vertex="1" parent="1"><mxGeometry x="160" y="520" width="880" height="100" as="geometry"/></mxCell>
+        <mxCell id="side" value="横切状态&#xa;平台 Todo = 实时轨&#xa;plan.md = 沉淀轨&#xa;fresh evidence = 完成依据" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#666666;fontStyle=1;fontSize=15;" vertex="1" parent="1"><mxGeometry x="360" y="670" width="480" height="80" as="geometry"/></mxCell>
+        <mxCell id="a1" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="l1" target="l2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a2" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="l2" target="l3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a3" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="l3" target="l4"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

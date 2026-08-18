@@ -1,0 +1,44 @@
+<mxfile host="Codex" modified="2026-06-15T00:00:00.000Z" agent="Codex" version="26.0.0" type="device">
+  <diagram id="overall_workflow" name="Overall SOP Workflow">
+    <mxGraphModel dx="1200" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Sangfor SOP 主链路：决策、执行、完成三轨同步" style="text;html=1;strokeColor=none;fillColor=none;fontSize=24;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="120" y="30" width="960" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="e" value="1 Entry&#xa;use-sangfor-sop&#xa;Status + Path + CodeGraph" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="120" width="180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="d" value="2 Design&#xa;sangfor-brainstorming&#xa;design.md + SDD" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="290" y="120" width="180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="p" value="3 Plan&#xa;sangfor-writing-plans&#xa;plan.md + Todo rail" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="120" width="180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="i" value="4 Implement&#xa;TDD + executing/subagent&#xa;[plan] progress" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="750" y="120" width="180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="c" value="5 Close&#xa;Review + Verify + Finish&#xa;Memory + Artifact gates" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="980" y="120" width="180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane1" value="决策轨：design.md 说明做什么、不做什么、验收标准" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#edf5ff;strokeColor=#6c8ebf;align=left;spacingLeft=16;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="170" y="320" width="860" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane2" value="执行轨：平台 Todo 是实时轨，plan.md 是可提交沉淀；每步同步更新" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8e6;strokeColor=#d6b656;align=left;spacingLeft=16;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="170" y="430" width="860" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane3" value="完成轨：Review Gate、Verification Gate、Memory Gate、Artifact Gate 用证据证明完成" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4edf7;strokeColor=#9673a6;align=left;spacingLeft=16;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="170" y="540" width="860" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="note" value="核心原则：没有路径就不固定交付；没有计划就不执行；没有 fresh evidence 就不声明完成。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#666666;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="230" y="680" width="740" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a1" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="e" target="d"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a2" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="d" target="p"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a3" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="p" target="i"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a4" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="i" target="c"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

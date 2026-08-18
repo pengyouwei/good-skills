@@ -1,0 +1,106 @@
+{
+  "marker": "sangfor-sop-run-hook.cmd",
+  "configMarkers": [],
+  "legacyConfigMarkers": [
+    "sangfor-run-hook.cmd",
+    "sangfor-session-start",
+    "sangfor-session-start.ps1",
+    "sangfor-hook-gate",
+    "sangfor-hook-gate.ps1",
+    "sangfor-gate.sh",
+    "sangfor-gate.ps1",
+    "sangfor-pre-tool-todo-gate",
+    "sangfor-post-tool-todo-seed",
+    "sangfor-user-prompt-reanchor",
+    "sangfor-stop-cycle-gate",
+    "sangfor-subagent-start-gate",
+    "sangfor-pre-tool-todo-gate.ps1",
+    "sangfor-post-tool-todo-seed.ps1",
+    "sangfor-user-prompt-reanchor.ps1",
+    "sangfor-stop-cycle-gate.ps1",
+    "sangfor-subagent-start-gate.ps1"
+  ],
+  "suiteId": "sangfor-sop",
+  "scriptDescriptorPrefix": "@sangfor-sop-suite:sangfor-sop",
+  "scriptDescriptor": "@sangfor-sop-suite:sangfor-sop/v1",
+  "hookScripts": [
+    "sangfor-sop-run-hook.cmd",
+    "sangfor-sop-session-start",
+    "sangfor-sop-session-start.ps1"
+  ],
+  "copilotInstructions": "copilot-sangfor-sop-entry.instructions.md",
+  "copilotInstructionsLegacyMarkers": [
+    "sangfor-sop-managed"
+  ],
+  "cursorUserRule": "cursor-sangfor-sop-entry.user-rule.md",
+  "platforms": {
+    "claude": {
+      "configRel": ".claude/settings.json",
+      "style": "claude",
+      "events": {
+        "SessionStart": {
+          "matcher": "startup|resume|clear|compact",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "\"$HOME/.claude/hooks/sangfor-sop-run-hook.cmd\" sangfor-sop-session-start claude",
+              "async": false
+            }
+          ]
+        },
+        "UserPromptSubmit": {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "\"$HOME/.claude/hooks/sangfor-sop-run-hook.cmd\" sangfor-sop-session-start claude UserPromptSubmit",
+              "async": false
+            }
+          ]
+        }
+      }
+    },
+    "codex": {
+      "configRel": ".codex/hooks.json",
+      "style": "codex",
+      "events": {
+        "SessionStart": {
+          "matcher": "startup|resume|clear",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "\"$HOME/.codex/hooks/sangfor-sop-run-hook.cmd\" sangfor-sop-session-start codex",
+              "statusMessage": "Loading Sangfor SOP context"
+            }
+          ]
+        },
+        "UserPromptSubmit": {
+          "matcher": "",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "\"$HOME/.codex/hooks/sangfor-sop-run-hook.cmd\" sangfor-sop-session-start codex UserPromptSubmit",
+              "statusMessage": "Checking Sangfor SOP re-entry"
+            }
+          ]
+        }
+      }
+    },
+    "gemini": {
+      "configRel": ".gemini/settings.json",
+      "style": "gemini",
+      "events": {
+        "SessionStart": {
+          "matcher": "startup|resume|clear",
+          "hooks": [
+            {
+              "name": "sangfor-sop-session-start",
+              "type": "command",
+              "command": "\"$HOME/.gemini/hooks/sangfor-sop-run-hook.cmd\" sangfor-sop-session-start gemini",
+              "description": "Inject Sangfor SOP context at session start"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# @sangfor-sop-suite:sangfor-sop/v1
+# Bounded SessionStart/UserPromptSubmit context for Claude/Codex/Gemini.
+set -euo pipefail
+
+PLATFORM="${1:-auto}"
+HOOK_EVENT="${2:-SessionStart}"
+
+if [[ "$PLATFORM" == "copilot" ]]; then
+  printf '{}\n'
+  exit 0
+fi
+case "$PLATFORM" in
+  claude) SKILL_FILE="${HOME}/.claude/skills/sangfor-sop/use-sangfor-sop/SKILL.md" ;;
+  codex) SKILL_FILE="${HOME}/.codex/skills/sangfor-sop/use-sangfor-sop/SKILL.md" ;;
+  gemini) SKILL_FILE="${HOME}/.gemini/skills/sangfor-sop/use-sangfor-sop/SKILL.md" ;;
+  copilot) SKILL_FILE="${HOME}/.copilot/skills/sangfor-sop/use-sangfor-sop/SKILL.md" ;;
+  *) SKILL_FILE="${HOME}/.cursor/skills/sangfor-sop/use-sangfor-sop/SKILL.md" ;;
+esac
+
+skill_hint=""
+if [[ ! -r "$SKILL_FILE" ]]; then
+  skill_hint=" Skill file is not readable at $SKILL_FILE; install sangfor-sop. Only pure Q&A/read-only may continue; stop before engineering edits."
+fi
+
+session_context=$'
+## Sangfor SOP entry (bounded)
+
+entry-revision: 2026-07-28.2 — if this differs from the last revision observed in the active cycle, reload `use-sangfor-sop` once; otherwise do not reload it.
+
+MANDATORY ENTRY GATE: Before any repository/runtime/contract/test/build/delivery action, load `use-sangfor-sop` through the platform-native skill mechanism. If intent is ambiguous but could lead to engineering work, classify it as engineering and load first. Only explicitly pure Q&A/read-only work may bypass. If the Skill is unavailable, stop before edits and report the installation issue. This hook is a pointer, not the Skill body. Read references only when the active phase needs them.
+
+For modifying work, lock the engineering envelope in this order: requested outcome; sibling surfaces; source-of-truth contracts; technical surfaces; impact-scope from the authoritative diff and dependency graph; full ship/pre-merge command set. Then choose `SOP coordination profile: compact | standard`: compact uses Assess/Change/Verify; standard uses L-Entry…L-Artifacts. Use the platform Todo rail for live phases and `plan.md` for detailed tasks/evidence.
+
+Codex: an active platform goal is the primary continuation lease—resume/update it through closeout. No goal never permits pausing, finalizing, or skipping a phase; continue from Todo/`plan.md`. Create/update a goal only when current system/user authority permits that API.
+
+Do not preload Memory Palace data. Invoke `sangfor-memory` only when prior preferences/fixes may affect the task or at a required cycle close. Preserve per-slice test strategy, full verification, destructive-action safety, and deployment handoff before push.
+
+Completion hard gate: implementation or verification success is not a final response. Before completion, the agent MUST execute N+1 review decision, N+2 full-verify receipt validation, N+3 finishing, the exact three-option closeout menu (or record a structured current-cycle choice), memory gate, and final plan/Todo reconciliation. If any gate is missing, continue or report the blocking gate; do not stop after “implemented” or “verified”.
+
+Capability priority: before lookup/exploration, identify and use the authoritative/native tool first; generic shell/file scanning is for confirmation or explicit fallback. For structural code work, run the CodeGraph gate first. Repair/retry native-tool failures or record the specific fallback/skip reason.
+'
+
+if [[ "$HOOK_EVENT" == "UserPromptSubmit" ]]; then
+session_context=$'
+## Sangfor SOP re-entry (bounded)
+
+entry-revision: 2026-07-28.2
+
+MANDATORY RE-ENTRY GATE: Load/resume `use-sangfor-sop`; ambiguous=engineering. Only explicitly pure Q&A/read-only work may bypass. Clear classifications do not load; load only for ambiguity, invalidation, or recovery.
+
+Additions update design/plan + todos; new scope re-locks Path: requested outcome; sibling surfaces; source-of-truth contracts; technical surfaces; impact-scope; full ship/pre-merge; choose `compact | standard`, then create only that profile'\''s todos.
+
+After compaction/resume/side chat, restore active goal when present plus live Todo/`plan.md`; re-anchor and continue to push-ready. No goal permits stopping. Pause only for checkpoint/cancel, outcome decision, authority/credential, blocker, or push choice; unclear instructions block only when unresolved evidence changes the outcome.
+
+Before closeout: N+1 review, N+2 full-verify receipt, N+3 finishing, memory/Todo reconcile; exact three-option menu if unresolved. Before push/PR output branch + services + scripts; final delivery MUST repeat visible `部署清单` (or `无需部署变更`). Unchanged authorized push retry validates branch/tree/target/receipt; do not reload phase skills or Memory.
+'
+fi
+
+session_context+="${skill_hint}"
+
+escape_for_json() {
+  local s="$1"
+  s="${s//\\/\\\\}"
+  s="${s//\"/\\\"}"
+  s="${s//$'\n'/\\n}"
+  s="${s//$'\r'/\\r}"
+  s="${s//$'\t'/\\t}"
+  printf '%s' "$s"
+}
+
+escaped="$(escape_for_json "$session_context")"
+
+if [[ "$PLATFORM" == "claude" || "$PLATFORM" == "codex" ]]; then
+  printf '{\n  "hookSpecificOutput": {\n    "hookEventName": "%s",\n    "additionalContext": "%s"\n  }\n}\n' "$HOOK_EVENT" "$escaped"
+elif [[ "$PLATFORM" == "gemini" ]]; then
+  printf '{\n  "hookSpecificOutput": {\n    "hookEventName": "SessionStart",\n    "additionalContext": "%s"\n  }\n}\n' "$escaped"
+else
+  printf '{\n  "additional_context": "%s"\n}\n' "$escaped"
+fi

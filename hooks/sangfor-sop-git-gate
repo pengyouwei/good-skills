@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+repo_root=$(git rev-parse --show-toplevel)
+case "${1:-}" in
+  pre-commit) exec "$repo_root/tools/sop-state.sh" verify ;;
+  pre-push) exec "$repo_root/tools/sop-state.sh" verify push ;;
+  *) echo 'usage: sangfor-sop-git-gate pre-commit|pre-push' >&2; exit 2 ;;
+esac

@@ -1,0 +1,24 @@
+<mxfile host="Codex" modified="2026-06-15T00:00:00.000Z" agent="Codex" version="26.0.0" type="device">
+  <diagram id="brainstorming_plan" name="Brainstorming and Plan Review">
+    <mxGraphModel dx="1200" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="title" value="设计与计划：从想法到可执行清单" style="text;html=1;strokeColor=none;fillColor=none;fontSize=24;fontStyle=1;align=center;" vertex="1" parent="1"><mxGeometry x="160" y="30" width="880" height="40" as="geometry"/></mxCell>
+        <mxCell id="ctx" value="探索上下文&#xa;文件 / 文档 / 历史经验" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="80" y="110" width="190" height="80" as="geometry"/></mxCell>
+        <mxCell id="class" value="分类 Work type&#xa;feature / defect / other" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="330" y="110" width="190" height="80" as="geometry"/></mxCell>
+        <mxCell id="sdd" value="写 design.md&#xa;Phase 1 + SDD + Phase 2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="580" y="110" width="210" height="80" as="geometry"/></mxCell>
+        <mxCell id="review" value="Spec self-review&#xa;Scope / REQ / AC / Edge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="850" y="110" width="230" height="80" as="geometry"/></mxCell>
+        <mxCell id="plan" value="写 plan.md&#xa;任务、验证、执行技能" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="230" y="320" width="210" height="80" as="geometry"/></mxCell>
+        <mxCell id="multi" value="多视角审查&#xa;CEO / Eng / Design / DevEx / Rescue" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="500" y="320" width="250" height="80" as="geometry"/></mxCell>
+        <mxCell id="envelope" value="双层 envelope&#xa;L-Entry..L-Artifacts + Task 0..N+3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="810" y="320" width="260" height="80" as="geometry"/></mxCell>
+        <mxCell id="gate" value="进入执行前必须满足：design.md 已提交并批准，plan.md 多视角完整，Todo 与 plan 同步。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#666666;fontStyle=1;fontSize=15;" vertex="1" parent="1"><mxGeometry x="190" y="570" width="820" height="70" as="geometry"/></mxCell>
+        <mxCell id="a1" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="ctx" target="class"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a2" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="class" target="sdd"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a3" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="sdd" target="review"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a4" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="review" target="plan"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a5" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="plan" target="multi"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a6" style="endArrow=block;html=1;strokeWidth=2;" edge="1" parent="1" source="multi" target="envelope"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

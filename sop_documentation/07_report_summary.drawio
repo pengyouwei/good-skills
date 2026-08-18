@@ -1,0 +1,16 @@
+<mxfile host="Codex" modified="2026-06-15T00:00:00.000Z" agent="Codex" version="26.0.0" type="device">
+  <diagram id="report_summary" name="Report Summary">
+    <mxGraphModel dx="1200" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="title" value="汇报结论：SOP 把“能做完”变成“能证明做完”" style="text;html=1;strokeColor=none;fillColor=none;fontSize=26;fontStyle=1;align=center;" vertex="1" parent="1"><mxGeometry x="90" y="40" width="1020" height="45" as="geometry"/></mxCell>
+        <mxCell id="c1" value="统一入口&#xa;所有任务先路由、锁路径、确认工具" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=17;" vertex="1" parent="1"><mxGeometry x="110" y="150" width="280" height="120" as="geometry"/></mxCell>
+        <mxCell id="c2" value="双轨沉淀&#xa;平台 Todo 管现在，plan.md 管可追溯" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=17;" vertex="1" parent="1"><mxGeometry x="460" y="150" width="280" height="120" as="geometry"/></mxCell>
+        <mxCell id="c3" value="证据闭环&#xa;Review / Verify / Memory / Artifact gate" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=17;" vertex="1" parent="1"><mxGeometry x="810" y="150" width="280" height="120" as="geometry"/></mxCell>
+        <mxCell id="kpi1" value="7 张图&#xa;支撑汇报讲述" style="ellipse;whiteSpace=wrap;html=1;fillColor=#2f3a4a;strokeColor=#2f3a4a;fontColor=#ffffff;fontStyle=1;fontSize=20;" vertex="1" parent="1"><mxGeometry x="210" y="420" width="170" height="170" as="geometry"/></mxCell>
+        <mxCell id="kpi2" value="3 份交付&#xa;Markdown / HTML / PPTX" style="ellipse;whiteSpace=wrap;html=1;fillColor=#2f3a4a;strokeColor=#2f3a4a;fontColor=#ffffff;fontStyle=1;fontSize=20;" vertex="1" parent="1"><mxGeometry x="515" y="420" width="170" height="170" as="geometry"/></mxCell>
+        <mxCell id="kpi3" value="1 条经验&#xa;CodeGraph 误判沉淀" style="ellipse;whiteSpace=wrap;html=1;fillColor=#2f3a4a;strokeColor=#2f3a4a;fontColor=#ffffff;fontStyle=1;fontSize=20;" vertex="1" parent="1"><mxGeometry x="820" y="420" width="170" height="170" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

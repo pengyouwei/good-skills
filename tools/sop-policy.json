@@ -1,0 +1,5 @@
+{
+  "revision": "2026-07-28.2",
+  "autonomy": "Continue to push-ready unless an explicit checkpoint/cancel, outcome-changing decision, missing authority/credential, unrecoverable environment blocker, or unresolved push choice applies.",
+  "closeout": "N+1 review, N+2 full-verify receipt, N+3 finishing, memory and final Todo reconciliation precede push choice."
+}

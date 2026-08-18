@@ -1,0 +1,20 @@
+<mxfile host="Codex" modified="2026-06-15T00:00:00.000Z" agent="Codex" version="26.0.0" type="device">
+  <diagram id="gate_matrix" name="SOP Gate Matrix">
+    <mxGraphModel dx="1200" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="title" value="四个完成门禁：不是多流程，是防误判" style="text;html=1;strokeColor=none;fillColor=none;fontSize=26;fontStyle=1;align=center;" vertex="1" parent="1"><mxGeometry x="120" y="35" width="960" height="45" as="geometry"/></mxCell>
+        <mxCell id="g1" value="Review Gate&#xa;看全范围 diff&#xa;修 Critical / Important" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=16;" vertex="1" parent="1"><mxGeometry x="80" y="145" width="235" height="150" as="geometry"/></mxCell>
+        <mxCell id="g2" value="Verification Gate&#xa;fresh command output&#xa;读退出码与覆盖范围" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=16;" vertex="1" parent="1"><mxGeometry x="350" y="145" width="235" height="150" as="geometry"/></mxCell>
+        <mxCell id="g3" value="Memory Gate&#xa;capture-or-skip&#xa;可复用经验进入 LTM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=16;" vertex="1" parent="1"><mxGeometry x="620" y="145" width="235" height="150" as="geometry"/></mxCell>
+        <mxCell id="g4" value="Artifact Gate&#xa;design / plan / delivery 对齐&#xa;拒绝代码完成文档过期" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=16;" vertex="1" parent="1"><mxGeometry x="890" y="145" width="235" height="150" as="geometry"/></mxCell>
+        <mxCell id="row1" value="要证明什么？" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#666666;fontStyle=1;fontSize=18;" vertex="1" parent="1"><mxGeometry x="80" y="390" width="235" height="70" as="geometry"/></mxCell>
+        <mxCell id="row2" value="没有遗漏" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#edf5ff;strokeColor=#6c8ebf;fontSize=16;" vertex="1" parent="1"><mxGeometry x="350" y="390" width="160" height="70" as="geometry"/></mxCell>
+        <mxCell id="row3" value="不是假绿" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#edf8ee;strokeColor=#82b366;fontSize=16;" vertex="1" parent="1"><mxGeometry x="535" y="390" width="160" height="70" as="geometry"/></mxCell>
+        <mxCell id="row4" value="不会复踩坑" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8e6;strokeColor=#d6b656;fontSize=16;" vertex="1" parent="1"><mxGeometry x="720" y="390" width="160" height="70" as="geometry"/></mxCell>
+        <mxCell id="row5" value="交付可追溯" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4edf7;strokeColor=#9673a6;fontSize=16;" vertex="1" parent="1"><mxGeometry x="905" y="390" width="160" height="70" as="geometry"/></mxCell>
+        <mxCell id="bottom" value="完成声明 = 四个门禁都具备证据，而不是“我觉得已经好了”。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2f3a4a;strokeColor=#2f3a4a;fontColor=#ffffff;fontStyle=1;fontSize=20;" vertex="1" parent="1"><mxGeometry x="210" y="590" width="780" height="80" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

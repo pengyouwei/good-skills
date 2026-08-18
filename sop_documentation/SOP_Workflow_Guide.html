@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Sangfor SOP 研发工作流汇报版</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="report-wide.css" />
+</head>
+<body>
+<h1 id="sangfor-sop-研发工作流汇报版">Sangfor SOP 研发工作流汇报版</h1>
+<blockquote>
+<p>面向汇报讲解：每页一个观点，图示优先，文字只保留讲述锚点。执行细节仍以
+<code>.claude/skills/</code> 为准。</p>
+</blockquote>
+<hr />
+<h2 id="slide-1--一句话结论">Slide 1 — 一句话结论</h2>
+<p><img src="./07_report_summary.png" alt="汇报结论" /></p>
+<p><strong>SOP 的价值：</strong>
+把“我觉得做完了”变成“我能证明做完了”。</p>
+<ul>
+<li>统一入口：先路由、锁路径、确认工具。</li>
+<li>双轨沉淀：平台 Todo 管当前执行，<code>plan.md</code>
+管长期追溯。</li>
+<li>证据闭环：Review、Verification、Memory、Artifact
+四个门禁一起防误判。</li>
+</ul>
+<hr />
+<h2 id="slide-2--主链路一次任务怎么走">Slide 2 —
+主链路：一次任务怎么走</h2>
+<p><img src="./01_overall_workflow.png" alt="整体工作流概览" /></p>
+<p><strong>讲述顺序：</strong></p>
+<ol type="1">
+<li>Entry 先定状态、路径和工具。</li>
+<li>Design / Plan 把“做什么”和“怎么做”沉淀下来。</li>
+<li>Implement 按计划推进，必要时 TDD。</li>
+<li>Close 阶段用证据收口，而不是靠口头判断。</li>
+</ol>
+<hr />
+<h2 id="slide-3--三条轨道同时跑">Slide 3 — 三条轨道同时跑</h2>
+<table>
+<thead>
+<tr>
+<th>轨道</th>
+<th>载体</th>
+<th>解决的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>决策轨</td>
+<td><code>design.md</code></td>
+<td>为什么做、做什么、不做什么、怎么验收</td>
+</tr>
+<tr>
+<td>执行轨</td>
+<td>平台 Todo + <code>plan.md</code></td>
+<td>当前做到哪一步、下一步是什么、谁能接手</td>
+</tr>
+<tr>
+<td>完成轨</td>
+<td>Review / Verify / Memory / Artifact Gate</td>
+<td>如何证明交付可信、可复用、可追溯</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键判断：</strong>
+只要三条轨道有一条断了，就不能轻易说“完成”。</p>
+<hr />
+<h2 id="slide-4--设计与计划从想法到可执行">Slide 4 —
+设计与计划：从想法到可执行</h2>
+<p><img src="./02_brainstorming_detail.png"
+alt="头脑风暴与计划审查细节" /></p>
+<p><strong>设计阶段输出：</strong></p>
+<ul>
+<li>Phase 1：上下文与方案判断。</li>
+<li>SDD：Scope、REQ、AC、边界和假设。</li>
+<li>Phase 2：落地方式、文件影响、接口/契约。</li>
+</ul>
+<p><strong>计划阶段输出：</strong></p>
+<ul>
+<li>Multi-perspective checklist。</li>
+<li>SOP lifecycle envelope。</li>
+<li>Task 0、Tasks 1..N、Task N+1..N+3。</li>
+</ul>
+<hr />
+<h2 id="slide-5--平台-todo-和-planmd-的分工">Slide 5 — 平台 Todo 和
+plan.md 的分工</h2>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>平台 Todo</th>
+<th><code>plan.md</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>角色</td>
+<td>实时执行轨</td>
+<td>可提交沉淀</td>
+</tr>
+<tr>
+<td>生命周期</td>
+<td>当前会话</td>
+<td>入库长期保留</td>
+</tr>
+<tr>
+<td>主要风险</td>
+<td>不同步会跑偏</td>
+<td>不更新会失真</td>
+</tr>
+<tr>
+<td>正确姿势</td>
+<td>阶段推进时更新</td>
+<td>同一回合勾选对应 checkbox</td>
+</tr>
+</tbody>
+</table>
+<p><strong>讲述点：</strong> Todo 不是 <code>plan.md</code>
+的替代品，<code>plan.md</code> 也不是实时进度条；两者必须同步。</p>
+<hr />
+<h2 id="slide-6--四个完成门禁">Slide 6 — 四个完成门禁</h2>
+<p><img src="./05_gate_matrix.png" alt="四个完成门禁" /></p>
+<p><strong>完成声明前要同时回答：</strong></p>
+<ul>
+<li>Review Gate：有没有看完整影响面？</li>
+<li>Verification Gate：有没有 fresh output？</li>
+<li>Memory Gate：有没有沉淀或明确 skip？</li>
+<li>Artifact Gate：设计、计划、交付是否一致？</li>
+</ul>
+<hr />
+<h2 id="slide-7--执行阶段失败时先证据后修">Slide 7 —
+执行阶段：失败时先证据后修</h2>
+<p><img src="./03_execution_detail.png" alt="执行阶段细节" /></p>
+<p><strong>执行原则：</strong></p>
+<ul>
+<li>Task 0 先读 <code>design.md</code> 和 <code>plan.md</code>。</li>
+<li>每个任务结束要更新 checkbox，并给出验证证据。</li>
+<li>遇到测试失败、行为异常或工具异常，先进入系统化调试。</li>
+<li>不用“应该可以”替代 fresh verification。</li>
+</ul>
+<hr />
+<h2 id="slide-8--codegraph-经验不要把可修复问题误判成阻塞">Slide 8 —
+CodeGraph 经验：不要把可修复问题误判成阻塞</h2>
+<p><img src="./06_codegraph_diagnosis.png"
+alt="CodeGraph 分层诊断" /></p>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>真实含义</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>codegraph: command not found</code></td>
+<td>CLI / PATH 问题</td>
+<td>安装或修 PATH</td>
+</tr>
+<tr>
+<td>MCP 没有 <code>codegraph</code></td>
+<td>Agent MCP 未注册</td>
+<td><code>codegraph install --target=&lt;agent&gt;</code></td>
+</tr>
+<tr>
+<td><code>CodeGraph not initialized in &lt;project&gt;</code></td>
+<td>项目缺索引</td>
+<td>在项目根运行 <code>codegraph init -i</code></td>
+</tr>
+<tr>
+<td>CLI/索引正常但工具不可用</td>
+<td>当前会话未刷新</td>
+<td>重启或刷新 Agent</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本次教训：</strong> 当 MCP 已配置、CLI
+也存在时，优先检查项目索引；不要直接要求用户回复
+<code>codegraph-skip:</code>。</p>
+<hr />
+<h2 id="slide-9--分层架构每层只负责一件事">Slide 9 —
+分层架构：每层只负责一件事</h2>
+<p><img src="./04_layered_architecture.png" alt="分层架构视图" /></p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>关注点</th>
+<th>代表技能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1 路由</td>
+<td>状态、路径、技能选择</td>
+<td><code>use-sangfor-sop</code></td>
+</tr>
+<tr>
+<td>L2 规范</td>
+<td>设计、计划、验证、收尾</td>
+<td>brainstorming / writing-plans / verification</td>
+</tr>
+<tr>
+<td>L3 执行</td>
+<td>单线、子 Agent、并行、调试</td>
+<td>executing / subagent / debugging</td>
+</tr>
+<tr>
+<td>L4 知识</td>
+<td>记忆、技能维护</td>
+<td>memory / writing-skills</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="slide-10--汇报收束三件事要记住">Slide 10 —
+汇报收束：三件事要记住</h2>
+<p><img src="./07_report_summary.png" alt="汇报结论" /></p>
+<ol type="1">
+<li><strong>没有路径，不固定交付。</strong> <code>Path: pending</code>
+时先确认文档路径。</li>
+<li><strong>没有计划，不进入执行。</strong> <code>design.md</code>
+决策，<code>plan.md</code> 拆任务。</li>
+<li><strong>没有证据，不声明完成。</strong>
+Review、Verify、Memory、Artifact gate 缺一不可。</li>
+</ol>
+<hr />
+<h2 id="附录--快速操作清单">附录 — 快速操作清单</h2>
+<pre class="text"><code>1. use-sangfor-sop：状态、路径、CodeGraph
+2. sangfor-brainstorming：design.md + SDD
+3. sangfor-writing-plans：plan.md + 多视角审查
+4. 执行：TDD / plan checkbox / [plan] 进度
+5. 收尾：Review -&gt; Verification -&gt; Finish -&gt; Memory -&gt; Artifact</code></pre>
+<hr />
+<h2 id="附录--关联文档">附录 — 关联文档</h2>
+<ul>
+<li>快速推广说明：<code>一纸禅.md</code></li>
+<li>安装与仓库入口：<code>README.md</code></li>
+<li>技能真源：<code>.claude/skills/</code></li>
+<li>CodeGraph
+安装技能：<code>.claude/skills/sangfor-codegraph-setup/SKILL.md</code></li>
+<li>本汇报
+PPT：<code>sop_documentation/SOP_Workflow_Guide.pptx</code></li>
+</ul>
+<p><strong>维护人：</strong> 邹汶达 43913<br />
+<strong>更新：</strong> 2026-06-15</p>
+</body>
+</html>
