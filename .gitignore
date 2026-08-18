@@ -1,0 +1,40 @@
+.idea
+.vscode/
+.cursor/rules/prompt/v3/
+.cursor_collaboration/
+.code-review-temp/
+.codegraph/daemon.pid
+.codegraph/daemon.sock
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+
+# Logs
+*.log
+
+# Python caches
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Node / build artifacts
+node_modules/
+dist/
+build/
+coverage/
+
+# Local global memory cache (safety guard; should stay outside repo)
+.sangfor-sop/
+.sangfor-sop/**
+
+csdp-task
+csdp-wechat
+csp-service
+csdp-myproject
+csdp-microservices
